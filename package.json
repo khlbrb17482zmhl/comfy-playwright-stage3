@@ -1,0 +1,18 @@
+{
+  "name": "comfy-stage-3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Навчальна регресія COMFY на Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "practice": "node practice/javascript.js",
+    "practice:login": "playwright test --config=practice.config.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
