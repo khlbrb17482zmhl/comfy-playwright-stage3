@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Вправа з входу, сесії та виходу</title>
+</head>
+<body>
+  <h1>Тренувальний вхід</h1>
+
+  <form id="login">
+    <label>Користувач <input name="user" required></label>
+    <label>Пароль <input name="password" type="password" required></label>
+    <button type="submit">Увійти</button>
+  </form>
+
+  <p id="error" role="alert" hidden>Невірне ім’я користувача або пароль</p>
+
+  <section id="account" hidden>
+    <h2>Особистий кабінет</h2>
+    <p id="welcome"></p>
+    <button id="logout" type="button">Вийти</button>
+  </section>
+
+  <script>
+    const login = document.querySelector('#login');
+    const account = document.querySelector('#account');
+    const error = document.querySelector('#error');
+    const welcome = document.querySelector('#welcome');
+
+    function renderSession() {
+      const currentUser = sessionStorage.getItem('user');
+      const isLoggedIn = Boolean(currentUser);
+      login.hidden = isLoggedIn;
+      account.hidden = !isLoggedIn;
+      welcome.textContent = isLoggedIn ? 'Вітаємо, ' + currentUser : '';
+    }
+
+    login.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const formData = new FormData(login);
+      const user = formData.get('user');
+      const password = formData.get('password');
+      const valid = user === 'student' && password === 'practice';
+
+      if (valid) {
+        sessionStorage.setItem('user', user);
+        error.hidden = true;
+      } else {
+        error.hidden = false;
+      }
+      renderSession();
+    });
+
+    document.querySelector('#logout').addEventListener('click', function () {
+      sessionStorage.removeItem('user');
+      login.reset();
+      error.hidden = true;
+      renderSession();
+    });
+
+    renderSession();
+  </script>
+</body>
+</html>
